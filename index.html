@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Estoque - Supabase</title>
+    <link rel="stylesheet" href="stilo.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <form id="meuForm">
+            <h1>Controle de Estoque</h1>
+
+            <div class="input-group">
+                <label for="nome">Nome do Produto</label>
+                <input type="text" id="nome" placeholder="Ex: Teclado Mecânico" required>
+            </div>
+
+            <div class="input-group">
+                <label for="imagem_url">URL da Imagem (Link)</label>
+                <input type="url" id="imagem_url" placeholder="https://exemplo.com/imagem.jpg">
+            </div>
+
+            <div class="grid-notas">
+                <div class="input-group">
+                    <label for="quantidade">Qtd. em Estoque</label>
+                    <input type="number" id="quantidade" step="1" min="0" required>
+                </div>
+                <div class="input-group">
+                    <label for="preco_unitario">Preço Unitário (R$)</label>
+                    <input type="number" id="preco_unitario" step="0.01" min="0" required>
+                </div>
+                <div class="input-group">
+                    <label for="valor_total">Valor Total (R$)</label>
+                    <input type="number" id="valor_total" step="0.01" readonly placeholder="Calculado auto.">
+                </div>
+                <div class="input-group">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione...</option>
+                        <option value="Eletrônicos">Eletrônicos</option>
+                        <option value="Informática">Informática</option>
+                        <option value="Escritório">Escritório</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" id="btnSalvar">Calcular e Salvar</button>
+            <button type="button" onclick="apagarCampos()" class="btn-secundario">Limpar Campos</button>
+
+            <p id="statusMsg"></p>
+        </form>
+
+        <section class="lista-container">
+            <h2>Produtos Registrados</h2>
+            <div id="listaProdutos"></div>
+        </section>
+    </div>
+
+</body>
+
+</html>

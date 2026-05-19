@@ -1,0 +1,167 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #4574cc 0%, #2f4c7d 100%);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #b4e0cc;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    /* Aumentei um pouco o máximo para dar mais respiro */
+    display: grid;
+    /* 0.7fr para a calculadora e 1.3fr para os registros */
+    grid-template-columns: 0.7fr 1.3fr;
+    gap: 30px;
+    align-items: start;
+    /* Faz com que os cards não estiquem verticalmente sem necessidade */
+}
+
+@media (max-width: 768px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+form,
+.lista-container {
+    background: #6cdc8ff2;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    color: #2b2c20;
+}
+
+h1,
+h2 {
+    margin-top: 0;
+    color: #166460;
+    font-size: 1.5rem;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #61b8af;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.grid-notas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Botões Gerais */
+button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #1fb0ba;
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.btn-secundario {
+    background: #992929;
+}
+
+/* Botões de Ação no Card */
+.acoes {
+    display: flex;
+    flex-direction: row;
+    /* Lado a lado */
+    gap: 8px;
+    /* Espaçamento entre eles */
+    justify-content: flex-end;
+}
+
+.btn-editar,
+.btn-excluir {
+    width: auto;
+    /* Deixa o botão ajustar ao texto ou define um fixo menor */
+    min-width: 70px;
+    padding: 8px 12px;
+}
+
+.btn-editar {
+    background: #007bff;
+}
+
+/* Azul */
+.btn-excluir {
+    background: #dc3545;
+}
+
+/* Vermelho */
+
+.aluno-card {
+    background: #d6ebff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #647fb1;
+}
+
+#statusMsg {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: #1e3c72;
+    min-height: 20px;
+}
+/* Customização para o Card com Imagem */
+.aluno-card {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.produto-img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+}
+
+.detalhes-produto {
+    flex-top: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
